@@ -23,6 +23,11 @@ export interface MenuItem {
   beerNote: string;
 }
 
+/**
+ * Fallback menu, rendered by MenuSection only when DASHBOARD_MENU_API_URL
+ * is blank or the live fetch to it fails — the upcycle-ops dashboard is
+ * now the source of truth for the published menu.
+ */
 export const MENU: MenuItem[] = [
   {
     id: 'waffle', name: 'Waffle Sunshine', price: 9, category: 'small', tags: ['V'],
@@ -460,6 +465,16 @@ export const COMM_LOG_INTAKE_URL = '';
  * filled in, the footer keeps showing the Brevo iframe instead.
  */
 export const NEWSLETTER_INTAKE_URL = '';
+
+/**
+ * Same app's public menu endpoint (GET /api/public/menu) — the dashboard
+ * is the source of truth for the menu (price, tags, pairing copy,
+ * publish state), kept in sync with Square via its own "Publish" button.
+ * Until this is filled in with the deployed Vercel URL, or if the fetch
+ * ever fails, the menu section falls back to the hardcoded MENU array
+ * below.
+ */
+export const DASHBOARD_MENU_API_URL = '';
 
 export const DIETARY_LABELS: Record<DietaryTag, string> = {
   GF: 'Gluten-Free',

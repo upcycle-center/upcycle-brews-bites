@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { COLORS, DIETARY_LABELS, MENU, type DietaryTag, type MenuCategory } from '../data';
-import { imageUrl } from '../imageUrl';
+import { COLORS, DIETARY_LABELS, type DietaryTag, type MenuCategory } from '../data';
+import { useMenu } from '../useMenu';
 
 type CategoryFilter = 'all' | MenuCategory;
 
@@ -19,6 +19,7 @@ const BADGE_STYLE: Record<DietaryTag, { bg: string; color: string }> = {
 };
 
 export default function MenuSection() {
+  const menu = useMenu();
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [filters, setFilters] = useState<DietaryTag[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -27,7 +28,7 @@ export default function MenuSection() {
     setFilters((prev) => (prev.includes(code) ? prev.filter((f) => f !== code) : [...prev, code]));
   };
 
-  const visibleItems = MENU.filter((item) => {
+  const visibleItems = menu.filter((item) => {
     const catOk = category === 'all' || item.category === category;
     const filtOk = filters.length === 0 || item.tags.some((t) => filters.includes(t));
     return catOk && filtOk;
@@ -119,7 +120,7 @@ export default function MenuSection() {
               }}
             >
               <img
-                src={imageUrl(`images/menu/${item.id}.jpg`)}
+                src={item.photoSrc}
                 alt={item.name}
                 style={{ width: '100%', height: 180, objectFit: 'cover', display: 'block' }}
               />
@@ -144,23 +145,25 @@ export default function MenuSection() {
                     ))}
                   </div>
                 )}
-                <button
-                  onClick={() => setExpandedId(expanded ? null : item.id)}
-                  style={{
-                    marginTop: 'auto',
-                    alignSelf: 'flex-start',
-                    padding: '8px 14px',
-                    borderRadius: 7,
-                    border: `1.5px solid ${COLORS.skyDeep}`,
-                    background: 'transparent',
-                    color: COLORS.skyDeep,
-                    font: "700 12px 'Inter'",
-                    letterSpacing: '.02em',
-                  }}
-                >
-                  {expanded ? 'Hide Pairings' : 'View Pairings'}
-                </button>
-                {expanded && (
+                {(item.cocktail || item.beer) && (
+                  <button
+                    onClick={() => setExpandedId(expanded ? null : item.id)}
+                    style={{
+                      marginTop: 'auto',
+                      alignSelf: 'flex-start',
+                      padding: '8px 14px',
+                      borderRadius: 7,
+                      border: `1.5px solid ${COLORS.skyDeep}`,
+                      background: 'transparent',
+                      color: COLORS.skyDeep,
+                      font: "700 12px 'Inter'",
+                      letterSpacing: '.02em',
+                    }}
+                  >
+                    {expanded ? 'Hide Pairings' : 'View Pairings'}
+                  </button>
+                )}
+                {expanded && (item.cocktail || item.beer) && (
                   <div
                     style={{
                       marginTop: 6,
@@ -172,20 +175,24 @@ export default function MenuSection() {
                       gap: 8,
                     }}
                   >
-                    <div>
-                      <div style={{ font: "700 11px 'Inter'", letterSpacing: '.06em', color: COLORS.skyDeep }}>
-                        BEST COCKTAIL PAIRING
+                    {item.cocktail && (
+                      <div>
+                        <div style={{ font: "700 11px 'Inter'", letterSpacing: '.06em', color: COLORS.skyDeep }}>
+                          BEST COCKTAIL PAIRING
+                        </div>
+                        <div style={{ font: "700 14px 'Inter'", color: 'oklch(22% 0.02 150)' }}>{item.cocktail}</div>
+                        <div style={{ font: "400 12.5px/1.5 'Inter'", color: 'oklch(42% 0.02 150)' }}>{item.cocktailNote}</div>
                       </div>
-                      <div style={{ font: "700 14px 'Inter'", color: 'oklch(22% 0.02 150)' }}>{item.cocktail}</div>
-                      <div style={{ font: "400 12.5px/1.5 'Inter'", color: 'oklch(42% 0.02 150)' }}>{item.cocktailNote}</div>
-                    </div>
-                    <div>
-                      <div style={{ font: "700 11px 'Inter'", letterSpacing: '.06em', color: COLORS.goldDeep }}>
-                        BEST BEER PAIRING
+                    )}
+                    {item.beer && (
+                      <div>
+                        <div style={{ font: "700 11px 'Inter'", letterSpacing: '.06em', color: COLORS.goldDeep }}>
+                          BEST BEER PAIRING
+                        </div>
+                        <div style={{ font: "700 14px 'Inter'", color: 'oklch(22% 0.02 150)' }}>{item.beer}</div>
+                        <div style={{ font: "400 12.5px/1.5 'Inter'", color: 'oklch(42% 0.02 150)' }}>{item.beerNote}</div>
                       </div>
-                      <div style={{ font: "700 14px 'Inter'", color: 'oklch(22% 0.02 150)' }}>{item.beer}</div>
-                      <div style={{ font: "400 12.5px/1.5 'Inter'", color: 'oklch(42% 0.02 150)' }}>{item.beerNote}</div>
-                    </div>
+                    )}
                   </div>
                 )}
               </div>

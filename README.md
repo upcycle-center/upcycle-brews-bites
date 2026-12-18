@@ -19,7 +19,11 @@ npm run preview   # preview the production build
 
 - `src/data.ts` — all static content and pricing/business-logic constants (menu items, sips,
   catering packages, bar tiers, add-ons, banner slides, holidays, recurring events, booking-fee
-  formula).
+  formula). The `MENU` array here is now only a fallback — see `src/useMenu.ts`.
+- `src/useMenu.ts` — fetches the published menu from `upcycle-ops`'s public API
+  (`DASHBOARD_MENU_API_URL`, GET `/api/public/menu`) and falls back to the static `MENU` array in
+  `data.ts` if that's blank or the fetch fails. `upcycle-ops` is the source of truth for menu
+  price/tags/pairing copy now; it's also where "Publish" pushes the item to Square's catalog.
 - `src/quote.ts` — pure functions computing the live catering quote (booking fees, per-guest costs,
   bar service, tip jar — used for the business's own mailto: fallback only, never shown to the
   customer), plus `submitQuotePdf` which POSTs the selections (no pricing) to the
@@ -43,6 +47,9 @@ npm run preview   # preview the production build
 - The footer newsletter signup works the same way: posts to `upcycle-ops`'s
   `NEWSLETTER_INTAKE_URL` once configured, falling back to the Brevo-hosted iframe
   (`NEWSLETTER_FORM_URL`) until then.
+- The menu section reads live from `upcycle-ops` once `DASHBOARD_MENU_API_URL` is filled in —
+  only items marked "Published" there (with a price set) show up; everything else still falls
+  back to the hardcoded `MENU` array in `data.ts`.
 - Calendar/RSVP currently link out to Eventbrite; a real backend for booking/RSVP management is out
   of scope here.
 - Menu items and calendar rules live in `src/data.ts` as static config — move this into a CMS or
