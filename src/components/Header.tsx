@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import logo from '../assets/logo.png';
-import { COLORS } from '../data';
+import { COLORS, SQUARE_SHOP_URL } from '../data';
 
 const NAV_LINKS = [
   { label: 'love at first bite', href: '#menu-section' },
@@ -31,41 +31,62 @@ export default function Header() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <img src={logo} alt="UPCYCLE Brews & Bites" style={{ height: 76, width: 'auto', borderRadius: 6 }} />
       </div>
-      <div style={{ position: 'relative' }}>
-        <button
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Open menu"
-          aria-expanded={menuOpen}
-          style={{ display: 'flex', flexDirection: 'column', gap: 5, width: 32, padding: 0, background: 'transparent', border: 'none' }}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <a
+          href={SQUARE_SHOP_URL}
+          target="_blank"
+          rel="noopener"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 7,
+            padding: '9px 16px',
+            borderRadius: 999,
+            background: COLORS.gold,
+            color: 'oklch(20% 0.03 90)',
+            font: "700 13px 'Inter'",
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
+          }}
         >
-          <span
-            style={{
-              height: 2.5,
-              borderRadius: 2,
-              background: 'oklch(24% 0.045 152)',
-              transform: menuOpen ? 'translateY(7.5px) rotate(45deg)' : 'none',
-              transition: 'transform .2s',
-            }}
-          />
-          <span
-            style={{
-              height: 2.5,
-              borderRadius: 2,
-              background: 'oklch(24% 0.045 152)',
-              opacity: menuOpen ? 0 : 1,
-              transition: 'opacity .2s',
-            }}
-          />
-          <span
-            style={{
-              height: 2.5,
-              borderRadius: 2,
-              background: 'oklch(24% 0.045 152)',
-              transform: menuOpen ? 'translateY(-7.5px) rotate(-45deg)' : 'none',
-              transition: 'transform .2s',
-            }}
-          />
-        </button>
+          <span aria-hidden="true">🛍️</span>
+          Order Now
+        </a>
+        <div style={{ position: 'relative' }}>
+          <button
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            style={{ display: 'flex', flexDirection: 'column', gap: 5, width: 32, padding: 0, background: 'transparent', border: 'none' }}
+          >
+            <span
+              style={{
+                height: 2.5,
+                borderRadius: 2,
+                background: 'oklch(24% 0.045 152)',
+                transform: menuOpen ? 'translateY(7.5px) rotate(45deg)' : 'none',
+                transition: 'transform .2s',
+              }}
+            />
+            <span
+              style={{
+                height: 2.5,
+                borderRadius: 2,
+                background: 'oklch(24% 0.045 152)',
+                opacity: menuOpen ? 0 : 1,
+                transition: 'opacity .2s',
+              }}
+            />
+            <span
+              style={{
+                height: 2.5,
+                borderRadius: 2,
+                background: 'oklch(24% 0.045 152)',
+                transform: menuOpen ? 'translateY(-7.5px) rotate(-45deg)' : 'none',
+                transition: 'transform .2s',
+              }}
+            />
+          </button>
         {menuOpen && (
           <nav
             style={{
@@ -101,6 +122,7 @@ export default function Header() {
             ))}
           </nav>
         )}
+        </div>
       </div>
     </header>
   );
