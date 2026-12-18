@@ -4,11 +4,14 @@ import { useMenu } from '../useMenu';
 
 type CategoryFilter = 'all' | MenuCategory;
 
+// Matches the category names already live in Square (Items & Orders ->
+// Categories on upcyclebrews.square.site), so the storefront and this
+// site's menu filters read as the same offering.
 const CATEGORY_LABELS: Record<CategoryFilter, string> = {
   all: 'All',
-  small: 'Small Bites',
-  big: 'Big Bites',
-  latenight: 'Late Nite Bites',
+  small: 'small.BITES',
+  big: 'BIG.bites',
+  latenight: 'late.NITE',
 };
 
 const BADGE_STYLE: Record<DietaryTag, { bg: string; color: string }> = {
