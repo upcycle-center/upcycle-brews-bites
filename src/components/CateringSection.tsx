@@ -414,12 +414,8 @@ export default function CateringSection() {
           Guests: {adults} Adult{adults === 1 ? '' : 's'}
           {children > 0 ? `, ${children} Child${children === 1 ? '' : 'ren'}` : ''}
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', font: "800 20px 'Inter'" }}>
-          <span>Estimated Total</span>
-          <span style={{ color: COLORS.gold }}>${quote.grandTotal}</span>
-        </div>
-        <p style={{ font: "400 11.5px/1.5 'Inter'", opacity: 0.7, margin: '14px 0 0' }}>
-          A $250 non-refundable deposit secures your date. All packages include insurance liability. Travel fees for
+        <p style={{ font: "400 11.5px/1.5 'Inter'", opacity: 0.7, margin: '0' }}>
+          A non-refundable deposit secures your date. All packages include insurance liability. Travel fees for
           Off-Site/Private events beyond 30 miles discussed upon consultation.
         </p>
 
