@@ -37,19 +37,34 @@ export default function Header() {
           target="_blank"
           rel="noopener"
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
-            gap: 7,
-            padding: '9px 16px',
-            borderRadius: 999,
+            gap: 8,
+            padding: '11px 20px',
+            borderRadius: 8,
             background: COLORS.gold,
             color: 'oklch(20% 0.03 90)',
-            font: "700 13px 'Inter'",
+            font: "700 14px 'Inter'",
+            letterSpacing: '.02em',
             textDecoration: 'none',
             whiteSpace: 'nowrap',
           }}
         >
-          <span aria-hidden="true">🛍️</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
           Order Now
         </a>
         <div style={{ position: 'relative' }}>
