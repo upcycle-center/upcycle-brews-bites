@@ -61,6 +61,12 @@ export const MENU: MenuItem[] = [
     beer: 'Mexican Lager', beerNote: 'Crisp and light, cools down the spice.',
   },
   {
+    id: 'petiscos', name: 'Petiscos', price: 14, category: 'small', tags: [],
+    desc: "Our daily special — a rotating variety plate of the most popular Brazilian small bites, ask what's on today.",
+    cocktail: 'Guava Caipirinha', cocktailNote: 'Tropical and bright, plays well across the whole variety plate.',
+    beer: 'Munich Helles', beerNote: 'Clean and easygoing, a crowd-pleaser alongside a mixed plate.',
+  },
+  {
     id: 'fejuca', name: 'Fejuca', price: 9, category: 'latenight', tags: ['GF', 'SP'],
     desc: 'Hearty pork chili with slow-cooked black beans, topped with chopped collard greens, diced orange, farofa, and teardrop peppers.',
     cocktail: 'Passionfruit Capirinha', cocktailNote: "Brazil's iconic cocktail with a vibrant tropical twist.",
