@@ -247,10 +247,10 @@ export interface BannerSlide {
 }
 
 export const BANNER_ITEMS: BannerSlide[] = [
-  { id: 'eventsunsetbites', eyebrow: 'FRIDAYS', headline: 'Sunset Sips & Bites', sub: 'Craft cocktails, cold beer & shareable bites over live music every Friday.', schedule: 'FRIDAYS 4P – SUNSET' },
-  { id: 'eventriseshine', eyebrow: 'SATURDAYS', headline: 'Rise & Shine Brunch', sub: 'A Saturday brunch with a Waffle Sunshine Bar, cheese buns, fresh fruit & juices, and Spritz Specials.', schedule: 'SATURDAYS 1P – 4P' },
-  { id: 'brasa-grooves', eyebrow: 'SUNDAYS', headline: 'Brasa Grooves', sub: 'A Sunday churrasco gathering — Brazilian-inspired BBQ skewers, family-style sides, and live bossa nova, samba & Brazilian jazz.', schedule: 'SUNDAYS 1P – 4P' },
-  { id: 'yard-league', eyebrow: 'SUNDAYS', headline: 'The Yard League', sub: 'Sunday backyard games — family day, pet friendly.', schedule: 'SUNDAYS 11A – 2P' },
+  { id: 'eventsunsetbites', eyebrow: 'HAPPY HOUR', headline: 'Sunset Sips & Bites', sub: 'Craft cocktails, cold beer & shareable bites over live music as the sun goes down.', schedule: 'FRIDAYS 4P – SUNSET' },
+  { id: 'eventriseshine', eyebrow: 'BRUNCH', headline: 'Rise & Shine Brunch', sub: 'A laid-back brunch with a Waffle Sunshine Bar, cheese buns, fresh fruit & juices, and Spritz Specials.', schedule: 'SATURDAYS 1P – 4P' },
+  { id: 'brasa-grooves', eyebrow: 'BBQ & LIVE MUSIC', headline: 'Brasa Grooves', sub: 'A Brazilian-inspired churrasco gathering — BBQ skewers, family-style sides, and live bossa nova, samba & Brazilian jazz.', schedule: 'SUNDAYS 1P – 4P' },
+  { id: 'yard-league', eyebrow: 'BACKYARD GAMES', headline: 'The Yard League', sub: 'Backyard games, cold drinks & easy bites — family day, pet friendly.', schedule: 'SUNDAYS 11A – 2P' },
 ];
 
 export type EventCategory = 'brunch' | 'yard' | 'sunset' | 'closed' | 'retail';
@@ -281,7 +281,7 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
   {
     id: 'eventsunsetbites',
     title: 'Sunset Sips & Bites',
-    desc: 'Craft cocktails, cold beer & shareable bites over live music every Friday.',
+    desc: 'Craft cocktails, cold beer & shareable bites over live music as the sun goes down.',
     schedule: 'FRIDAYS 4P – SUNSET',
     cta: 'RSVP FOR HAPPY HOUR SPECIALS',
     weekdays: [5],
@@ -289,10 +289,10 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
     category: 'sunset',
     location: 'Location TBD — check back soon',
     paragraphs: [
-      'Kick off the weekend early at Sunset Sips & Bites, our Friday happy hour pop-up. Sip handcrafted cocktails and rotating craft beers while sharing bar bites and platters built for passing around the table as the sun goes down.',
+      'Kick off happy hour at Sunset Sips & Bites, our signature pop-up for handcrafted cocktails and rotating craft beers, paired with bar bites and platters built for passing around the table as the sun goes down.',
       "Live music sets the mood from golden hour into dusk, with outdoor seating and a laid-back crowd of regulars and first-timers alike. It's the easiest way to trade a long week for a good one.",
     ],
-    ctaLine: 'Friday just got a happy hour worth showing up for.',
+    ctaLine: 'Happy hour just got a lot more worth showing up for.',
     details: [
       'Handcrafted cocktails & rotating drafts',
       'Shareable bar bites & grazing platters',
@@ -304,7 +304,7 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
   {
     id: 'eventriseshine',
     title: 'Rise & Shine Brunch',
-    desc: 'A Saturday brunch with a Waffle Sunshine Bar, cheese buns, fresh fruit & juices, and Spritz Specials.',
+    desc: 'A laid-back brunch with a Waffle Sunshine Bar, cheese buns, fresh fruit & juices, and Spritz Specials.',
     schedule: 'SATURDAYS 1P – 4P',
     cta: 'RSVP REQUIRED',
     weekdays: [6],
@@ -312,10 +312,10 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
     category: 'brunch',
     location: 'Location TBD — check back soon',
     paragraphs: [
-      'Ease into Saturday with a brunch built for slow mornings and good company. Rise & Shine features a Waffle Sunshine Bar loaded with toppings, warm cheese buns, fresh fruit, and a full round of juices, iced tea, and iced coffee.',
+      'Ease into the morning with a brunch built for slow mornings and good company. Rise & Shine features a Waffle Sunshine Bar loaded with toppings, warm cheese buns, fresh fruit, and a full round of juices, iced tea, and iced coffee.',
       'Spritz Specials keep things bright as easy acoustic tunes set the mood, made for lingering with locals and wanderers alike.',
     ],
-    ctaLine: 'Gather your friends, grab a seat, and start your Saturday right!',
+    ctaLine: 'Gather your friends, grab a seat, and start the morning right!',
     details: [
       'Waffle Sunshine bar with toppings',
       'Cheese Buns fresh out of the oven',
@@ -327,7 +327,7 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
   {
     id: 'brasa-grooves',
     title: 'Brasa Grooves',
-    desc: 'A Sunday churrasco gathering — Brazilian-inspired BBQ skewers, family-style sides, and live bossa nova, samba & Brazilian jazz.',
+    desc: 'A Brazilian-inspired churrasco gathering — BBQ skewers, family-style sides, and live bossa nova, samba & Brazilian jazz.',
     schedule: 'SUNDAYS 1P – 4P',
     cta: 'RSVP REQUIRED',
     weekdays: [0],
@@ -335,10 +335,10 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
     category: 'brunch',
     location: 'Location TBD — check back soon',
     paragraphs: [
-      'Sundays come alive at Brasa Grooves, a relaxed gathering inspired by Brazilian churrasco, shared tables, and the joy of spending time together. Feast family-style on BBQ skewers grilled to order, seasonal sides, fresh salads, and house-made sauces.',
-      'Bossa Nova, Samba, and Brazilian Jazz set the soundtrack as the afternoon unfolds over Caipirinha Fizzes, Spritzes, and crisp Pilsners — a Sunday tradition where fire, flavor, and community meet in Upstate New York.',
+      'Brasa Grooves comes alive as a relaxed gathering inspired by Brazilian churrasco, shared tables, and the joy of spending time together. Feast family-style on BBQ skewers grilled to order, seasonal sides, fresh salads, and house-made sauces.',
+      'Bossa Nova, Samba, and Brazilian Jazz set the soundtrack as the afternoon unfolds over Caipirinha Fizzes, Spritzes, and crisp Pilsners — a tradition where fire, flavor, and community meet in Upstate New York.',
     ],
-    ctaLine: 'Fire, flavor, and community — every Sunday afternoon.',
+    ctaLine: 'Fire, flavor, and community — wherever we pop up next.',
     details: [
       'Brazilian-inspired BBQ skewers grilled to order',
       'Family-style seasonal sides & fresh salads',
@@ -350,7 +350,7 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
   {
     id: 'yard-league',
     title: 'The Yard League',
-    desc: 'Sunday backyard games — family day, pet friendly.',
+    desc: 'Backyard games, cold drinks & easy bites — family day, pet friendly.',
     schedule: 'SUNDAYS 11A – 2P',
     cta: 'REGISTRATION REQUIRED',
     weekdays: [0],
@@ -358,7 +358,7 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
     category: 'yard',
     location: 'Location TBD — check back soon',
     paragraphs: [
-      'Round out your Sunday with backyard games, cold drinks, and easy bites at The Yard League. Cornhole, giant Jenga, and lawn games keep the energy light while the grill keeps the smells drifting through the air.',
+      'Round out the afternoon with backyard games, cold drinks, and easy bites at The Yard League. Cornhole, giant Jenga, and lawn games keep the energy light while the grill keeps the smells drifting through the air.',
       "It's a laid-back, family-day vibe with pets welcome and casual background tunes — pull up a lawn chair, grab a snack, and let the kids (and the dogs) run the yard.",
     ],
     ctaLine: 'Family day, pet friendly, zero pressure — just good yard games.',
