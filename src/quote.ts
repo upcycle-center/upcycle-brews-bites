@@ -2,9 +2,8 @@ import {
   ADD_ONS,
   ALCOHOL_TIERS,
   CATERING_PACKAGES,
+  COMM_LOG_INTAKE_URL,
   CONTACT_EMAIL,
-  QUOTE_ENDPOINT_SECRET,
-  QUOTE_ENDPOINT_URL,
   TIP_RATE,
   calcBookingFee,
   type CateringPackage,
@@ -202,57 +201,60 @@ export function computeQuote(
   };
 }
 
-/** True once QUOTE_ENDPOINT_URL has been filled in with a deployed Apps Script Web App URL. */
+/** True once COMM_LOG_INTAKE_URL has been filled in with a deployed upcycle-ops URL. */
 export function isQuoteEndpointConfigured(): boolean {
-  return QUOTE_ENDPOINT_URL.trim().length > 0;
+  return COMM_LOG_INTAKE_URL.trim().length > 0;
 }
 
 /**
- * POSTs the quote breakdown to the Apps Script backend, which sends two
- * emails (each with the PDF attached): an internal notification to the
- * business, and a separate confirmation to the requester with its own
- * customer-facing message.
- *
- * Uses `mode: 'no-cors'` deliberately: Apps Script Web Apps execute on the
- * initial POST to script.google.com, then 302-redirect to a
- * script.googleusercontent.com URL to serve the response body. Both fetch
- * and curl downgrade a POST to a GET when following that redirect, so the
- * JSON `{ok:true}` response is not reliably readable client-side — but the
- * script has already run and sent the email by that point regardless. So
- * this can't distinguish "sent successfully" from "server-side error" the
- * way a normal API call could; a thrown error here means the request never
- * reached Google at all (offline, DNS failure, etc.), not a script failure.
+ * POSTs the selections (no pricing — final pricing is worked up by hand in
+ * the Comm Log) to the upcycle-ops intake endpoint, which saves a Comm Log
+ * row and emails a notification via Resend. A normal CORS-enabled fetch,
+ * unlike the old Apps Script integration: this is our own API, so the
+ * response is readable directly.
  */
 export async function submitQuotePdf(
-  quote: QuoteResult,
+  selectedPackageIds: string[],
   adults: number,
   children: number,
+  barServiceId: string,
+  addOnSelections: Record<string, boolean>,
   contact: ContactInfo,
 ): Promise<{ ok: boolean; error?: string }> {
   if (!isQuoteEndpointConfigured()) {
     return { ok: false, error: 'not_configured' };
   }
 
+  const selectedPackages = CATERING_PACKAGES.filter((p) => selectedPackageIds.includes(p.id)).map((p) => ({
+    id: p.id,
+    name: p.name,
+  }));
+  const barTier = ALCOHOL_TIERS.find((t) => t.id === barServiceId);
+  const barService = barTier && barTier.id !== 'none' ? { id: barTier.id, name: barTier.name } : null;
+  const addOns = ADD_ONS.filter((a) => addOnSelections[a.id]).map((a) => ({ id: a.id, name: a.label }));
+
   const payload = {
-    name: `${contact.firstName} ${contact.lastName}`.trim(),
+    firstName: contact.firstName.trim(),
+    lastName: contact.lastName.trim(),
     email: contact.email.trim(),
     phone: contact.phone.trim(),
     eventDate: contact.eventDate.trim(),
     altDate: contact.altDate.trim(),
     adults,
     children,
-    grandTotal: quote.grandTotal,
-    summaryLines: quote.summaryLines,
-    ...(QUOTE_ENDPOINT_SECRET ? { secret: QUOTE_ENDPOINT_SECRET } : {}),
+    selectedPackages,
+    barService,
+    addOns,
   };
 
   try {
-    await fetch(QUOTE_ENDPOINT_URL, {
+    const res = await fetch(COMM_LOG_INTAKE_URL, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+    if (!res.ok || !data?.ok) return { ok: false, error: 'server_error' };
     return { ok: true };
   } catch {
     return { ok: false, error: 'network_error' };

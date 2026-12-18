@@ -437,14 +437,21 @@ export const ORDER_CHANNELS: OrderChannel[] = [
 ];
 
 /**
- * Google Apps Script Web App URL that emails the catering quote PDF to
- * CONTACT_EMAIL — see google-apps-script/README.md for deploy steps. Until
- * this is filled in, the quote button falls back to a plain mailto: link.
+ * upcycle-ops Comm Log intake endpoint for catering quote requests —
+ * https://github.com/upcycle-center/upcycle-brews-bites-dashboard
+ * (POST /api/intake/catering). Replaces the old Google Apps Script email
+ * flow. Until this is filled in with the deployed Vercel URL, the quote
+ * button falls back to a plain mailto: link, same as before that app
+ * existed.
  */
-export const QUOTE_ENDPOINT_URL =
-  'https://script.google.com/macros/s/AKfycbw-Vwig--aS5TFGGzpzzRpzymG6eEuVqZIsctsSCIzdB90FfX0iaENL6MueIr1OUN8/exec';
-/** Optional shared secret — only used if you enabled the check in Code.gs. */
-export const QUOTE_ENDPOINT_SECRET = '';
+export const COMM_LOG_INTAKE_URL = '';
+
+/**
+ * Same app's newsletter-signup intake endpoint (POST
+ * /api/intake/newsletter), replacing the Brevo-hosted form. Until this is
+ * filled in, the footer keeps showing the Brevo iframe instead.
+ */
+export const NEWSLETTER_INTAKE_URL = '';
 
 export const DIETARY_LABELS: Record<DietaryTag, string> = {
   GF: 'Gluten-Free',

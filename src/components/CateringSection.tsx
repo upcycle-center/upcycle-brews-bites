@@ -150,7 +150,7 @@ export default function CateringSection() {
       return;
     }
     setSubmitStatus('sending');
-    const result = await submitQuotePdf(quote, adults, children, contact);
+    const result = await submitQuotePdf(selectedPackageIds, adults, children, barServiceId, addOnSelections, contact);
     if (result.ok) {
       setSubmitStatus('sent');
     } else {
