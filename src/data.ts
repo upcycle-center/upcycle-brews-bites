@@ -55,6 +55,12 @@ export const MENU: MenuItem[] = [
     beer: 'Vienna Lager', beerNote: 'Toasty and smooth alongside grilled skewer.',
   },
   {
+    id: 'tapiocadice', name: 'Tapioca Dice', price: 9, category: 'small', tags: ['GF', 'V', 'SP'],
+    desc: 'Crispy fried tapioca cubes, golden and crunchy outside, chewy within, served with a spicy pepper dipping sauce.',
+    cocktail: 'Spicy Mango Margarita', cocktailNote: 'Sweet heat plays off the spicy dipping sauce.',
+    beer: 'Mexican Lager', beerNote: 'Crisp and light, cools down the spice.',
+  },
+  {
     id: 'fejuca', name: 'Fejuca', price: 9, category: 'latenight', tags: ['GF', 'SP'],
     desc: 'Hearty pork chili with slow-cooked black beans, topped with chopped collard greens, diced orange, farofa, and teardrop peppers.',
     cocktail: 'Passionfruit Capirinha', cocktailNote: "Brazil's iconic cocktail with a vibrant tropical twist.",
