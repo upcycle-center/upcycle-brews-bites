@@ -249,8 +249,8 @@ export interface BannerSlide {
 export const BANNER_ITEMS: BannerSlide[] = [
   { id: 'eventsunsetbites', eyebrow: 'HAPPY HOUR', headline: 'Sunset Sips & Bites', sub: 'Craft cocktails, cold beer & shareable bites over live music as the sun goes down.', schedule: 'FRIDAYS 4P – SUNSET' },
   { id: 'eventriseshine', eyebrow: 'BRUNCH', headline: 'Rise & Shine Brunch', sub: 'A laid-back brunch with a Waffle Sunshine Bar, cheese buns, fresh fruit & juices, and Spritz Specials.', schedule: 'SATURDAYS 1P – 4P' },
-  { id: 'brasa-grooves', eyebrow: 'BBQ & LIVE MUSIC', headline: 'Brasa Grooves', sub: 'A Brazilian-inspired churrasco gathering — BBQ skewers, family-style sides, and live bossa nova, samba & Brazilian jazz.', schedule: 'SUNDAYS 1P – 4P' },
-  { id: 'yard-league', eyebrow: 'BACKYARD GAMES', headline: 'The Yard League', sub: 'Backyard games, cold drinks & easy bites — family day, pet friendly.', schedule: 'SUNDAYS 11A – 2P' },
+  { id: 'eventbrasagrooves', eyebrow: 'BBQ & LIVE MUSIC', headline: 'Brasa Grooves', sub: 'A Brazilian-inspired churrasco gathering — BBQ skewers, family-style sides, and live bossa nova, samba & Brazilian jazz.', schedule: 'SUNDAYS 1P – 4P' },
+  { id: 'eventyardleague', eyebrow: 'BACKYARD GAMES', headline: 'The Yard League', sub: 'Backyard games, cold drinks & easy bites — family day, pet friendly.', schedule: 'SUNDAYS 11A – 2P' },
 ];
 
 export type EventCategory = 'brunch' | 'yard' | 'sunset' | 'closed' | 'retail';
@@ -325,7 +325,7 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
     ],
   },
   {
-    id: 'brasa-grooves',
+    id: 'eventbrasagrooves',
     title: 'Brasa Grooves',
     desc: 'A Brazilian-inspired churrasco gathering — BBQ skewers, family-style sides, and live bossa nova, samba & Brazilian jazz.',
     schedule: 'SUNDAYS 1P – 4P',
@@ -348,7 +348,7 @@ export const RECURRING_EVENTS: RecurringEvent[] = [
     ],
   },
   {
-    id: 'yard-league',
+    id: 'eventyardleague',
     title: 'The Yard League',
     desc: 'Backyard games, cold drinks & easy bites — family day, pet friendly.',
     schedule: 'SUNDAYS 11A – 2P',
