@@ -457,14 +457,14 @@ export const ORDER_CHANNELS: OrderChannel[] = [
  * button falls back to a plain mailto: link, same as before that app
  * existed.
  */
-export const COMM_LOG_INTAKE_URL = '';
+export const COMM_LOG_INTAKE_URL = 'https://upcycle-brews-bites-dashboard.vercel.app/api/intake/catering';
 
 /**
  * Same app's newsletter-signup intake endpoint (POST
  * /api/intake/newsletter), replacing the Brevo-hosted form. Until this is
  * filled in, the footer keeps showing the Brevo iframe instead.
  */
-export const NEWSLETTER_INTAKE_URL = '';
+export const NEWSLETTER_INTAKE_URL = 'https://upcycle-brews-bites-dashboard.vercel.app/api/intake/newsletter';
 
 /**
  * Same app's public menu endpoint (GET /api/public/menu) — the dashboard
@@ -474,7 +474,7 @@ export const NEWSLETTER_INTAKE_URL = '';
  * ever fails, the menu section falls back to the hardcoded MENU array
  * below.
  */
-export const DASHBOARD_MENU_API_URL = '';
+export const DASHBOARD_MENU_API_URL = 'https://upcycle-brews-bites-dashboard.vercel.app/api/public/menu';
 
 export const DIETARY_LABELS: Record<DietaryTag, string> = {
   GF: 'Gluten-Free',
